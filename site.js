@@ -191,7 +191,134 @@
     "footer.contact": { ru: "Написать нам", en: "Contact us" },
     "footer.copied": { ru: "Адрес скопирован в буфер обмена", en: "Address copied to clipboard" },
     "footer.col.product": { ru: "Продукт", en: "Product" },
-    "footer.col.project": { ru: "Проект", en: "Project" }
+    "footer.col.project": { ru: "Проект", en: "Project" },
+    "footer.col.legal": { ru: "Документы", en: "Legal" },
+    "footer.privacy": { ru: "Конфиденциальность", en: "Privacy" },
+    "footer.terms": { ru: "Условия использования", en: "Terms of Use" },
+
+    "priv.meta.title": { ru: "nokcam — Политика конфиденциальности", en: "nokcam — Privacy Policy" },
+    "priv.meta.desc": {
+      ru: "Какие данные обрабатывает nokcam: что остаётся на ваших устройствах, что покидает их и только по вашему выбору, и что изменится с будущими облачными сервисами.",
+      en: "What data nokcam handles: what stays on your devices, what leaves them only by your choice, and what changes with future cloud services."
+    },
+    "priv.h1": { ru: "Политика конфиденциальности", en: "Privacy Policy" },
+    "priv.updated": {
+      ru: "Обновлено: 22 декабря 2026 г. Применяется к приложению nokcam для Android, программе-хабу для ПК/сервера и сайту nokcam.com.",
+      en: "Updated: December 22, 2026. Applies to the nokcam Android app, the desktop/server hub, and the nokcam.com website."
+    },
+    "priv.intro": {
+      ru: "nokcam — открытая система видеонаблюдения с локальным хранением. Она спроектирована так, что для работы не нужен централизованный аккаунт и обязательная облачная подписка. Ниже — честно и по сценариям: что остаётся у вас, что может покинуть устройство и при каких условиях.",
+      en: "nokcam is an open, local-first camera system. It is designed so that no central account or mandatory cloud subscription is needed. Below — honestly and scenario by scenario: what stays with you, what can leave the device, and under which conditions."
+    },
+    "priv.s1.h": { ru: "Что остаётся на ваших устройствах", en: "What stays on your devices" },
+    "priv.s1.list": {
+      ru: "<li><strong>Видео, аудио и снимки:</strong> все ролики движения, кадры и журнал событий хранятся локально в закрытой области приложения на вашем Android-устройстве или на вашем компьютере/VPS.</li><li><strong>Ключи шифрования и секреты сопряжения:</strong> системный ключ, токен бота, учётные данные точки доступа и SSH-ключи хранятся в зашифрованном хранилище приложения и никогда не попадают в открытые логи.</li><li><strong>Локальный журнал диагностики (diag.jsonl):</strong> ограниченный по размеру технический журнал на каждом устройстве для разбора проблем со сном, сетью и камерой. Токены, пароли, идентификаторы чатов, названия Wi-Fi (SSID), MAC- и IP-адреса маскируются или хешируются до записи.</li>",
+      en: "<li><strong>Video, audio, and snapshots:</strong> all motion clips, frames, and the event journal are stored locally in the app's private storage on your Android device or your own computer/VPS.</li><li><strong>Encryption keys and pairing secrets:</strong> the system key, bot token, hotspot credentials, and SSH keys are kept in the app's encrypted storage and never appear in open logs.</li><li><strong>On-device diagnostic log (diag.jsonl):</strong> a size-capped technical log on each device for diagnosing sleep, network, and camera issues. Tokens, passwords, chat IDs, Wi-Fi names (SSIDs), MAC and IP addresses are redacted or hashed before being written.</li>"
+    },
+    "priv.s2.h": { ru: "Что покидает устройство — и только по вашему выбору", en: "What leaves your device — only by your choice" },
+    "priv.s2.p": {
+      ru: "У проекта нет централизованного ретранслятора видео и системы аналитики. Данные уходят с устройства только через подключения, которые вы настроили сами:",
+      en: "The project runs no central video relay and no analytics backend. Data leaves the device only through integrations you configured yourself:"
+    },
+    "priv.s2.list": {
+      ru: "<li><strong>Уведомления в Telegram:</strong> если вы подключаете бота, тревоги, кадры и ответы на команды отправляются напрямую на серверы Telegram (api.telegram.org) вашим собственным токеном.</li><li><strong>Облачные копии:</strong> если вы добавляете своё хранилище (WebDAV, SMB, S3, Telegram-канал, Google Диск, Dropbox или Яндекс.Диск), копии роликов загружаются напрямую этому провайдеру. Опциональное сквозное шифрование (XChaCha20-Poly1305) использует фразу восстановления из 24 слов, которая хранится только у вас.</li><li><strong>Email-уведомления:</strong> при настройке вашего SMTP-аккаунта (например, Gmail или Яндекс) письма с тревогами идут напрямую через вашего почтового провайдера.</li><li><strong>Вебхуки:</strong> если вы добавляете URL вебхука (Home Assistant, ntfy, Discord, Slack или свой сервер), туда отправляются уведомления о событиях.</li><li><strong>P2P-соединения (iroh):</strong> устройства находят друг друга и соединяются напрямую с шифрованием. Если прямое соединение невозможно, зашифрованный релей пересылает трафик, не имея доступа к содержимому. По умолчанию используются публичные релеи n0; при желании вы переключаетесь на свой релей на своём VPS.</li><li><strong>Временные туннели просмотра:</strong> при открытии ссылки «Вживую» из Telegram без своего VPS поднимается временный HTTPS-туннель (Pinggy или localhost.run) на срок до 30 минут.</li>",
+      en: "<li><strong>Telegram alerts:</strong> if you connect a bot, alerts, frames, and command responses go directly to Telegram's servers (api.telegram.org) with your own bot token.</li><li><strong>Cloud backups:</strong> if you add your own storage (WebDAV, SMB, S3, Telegram channel, Google Drive, Dropbox, or Yandex Disk), clip copies are uploaded directly to that provider. Optional end-to-end encryption (XChaCha20-Poly1305) uses a 24-word recovery phrase that only you hold.</li><li><strong>Email alerts:</strong> when you configure your own SMTP account (Gmail, Yandex, and others), alert emails go directly through your mail provider.</li><li><strong>Webhooks:</strong> if you add a webhook URL (Home Assistant, ntfy, Discord, Slack, or a custom endpoint), event notifications are sent there.</li><li><strong>P2P connections (iroh):</strong> devices find each other and connect directly with encryption. When a direct path is impossible, an encrypted relay forwards traffic without access to the payload. Public n0 relays are used by default; you can switch to your own relay on your VPS.</li><li><strong>Temporary live-view tunnels:</strong> opening a live link from Telegram without a VPS raises a temporary HTTPS tunnel (Pinggy or localhost.run) for up to 30 minutes.</li>"
+    },
+    "priv.s3.h": { ru: "Диагностика и отчёты об ошибках", en: "Diagnostics and bug reports" },
+    "priv.s3.p": {
+      ru: "nokcam не собирает рекламные идентификаторы, контакты, журналы звонков, текст SMS и точные GPS-координаты для аналитики. Отчёт об ошибке создаётся только вручную: кнопка «Сообщить о проблеме» в настройках собирает архив локально и открывает ваше приложение для отправки — без вашего действия ничего никуда не уходит. Если в будущем появится автоматический анонимный сбор сбоев, он будет строго по выбору пользователя и ограничен моделью устройства, версией Android, классом чипа и кодом ошибки — никогда без IP-адресов, названий сетей и медиа.",
+      en: "nokcam does not collect advertising IDs, contacts, call logs, SMS content, or precise GPS coordinates for analytics. A bug report is created only manually: the “Report a bug” button in Settings builds an archive locally and opens your sharing app — nothing is uploaded without your action. If automated anonymous crash reporting ever ships, it will be strictly opt-in and limited to device model, Android version, chip class, and an error code — never IP addresses, network names, or media."
+    },
+    "priv.s4.h": { ru: "Разрешения Android", en: "Android permissions" },
+    "priv.s4.list": {
+      ru: "<li><strong>Камера</strong> — для захвата видео и снимков.</li><li><strong>Микрофон</strong> — только если вы включаете запись звука, ночной слух по уровню звука или мегафон.</li><li><strong>Уведомления</strong> — для фонового статуса охраны и полноэкранных тревог.</li><li><strong>Исключение из оптимизации батареи и точные будильники</strong> — чтобы система не прерывала круглосуточную охрану и отложенную постановку.</li><li><strong>Устройства поблизости / Bluetooth</strong> — для офлайн-ретрансляции тревог и обмена ключами аварийной точки доступа между вашими узлами.</li><li><strong>Геолокация</strong> — Android (до версии 12) требует её для чтения имени текущей Wi-Fi-сети и подключения к аварийной точке доступа. nokcam не отслеживает местоположение и не отправляет его на сервер.</li>",
+      en: "<li><strong>Camera</strong> — to capture video and snapshots.</li><li><strong>Microphone</strong> — only if you enable audio recording, sound-level night detection, or the megaphone.</li><li><strong>Notifications</strong> — for the background guard status and full-screen incident alerts.</li><li><strong>Battery optimization exemption and exact alarms</strong> — so the system does not interrupt 24/7 guard monitoring or delayed arming.</li><li><strong>Nearby devices / Bluetooth</strong> — for the offline alarm relay and emergency-hotspot key exchange between your own nodes.</li><li><strong>Location</strong> — Android (up to version 12) requires it to read the current Wi-Fi network name or join the emergency hotspot. nokcam does not track your location or send it to a server.</li>"
+    },
+    "priv.s5.h": { ru: "Сайт nokcam.com", en: "The nokcam.com website" },
+    "priv.s5.p": {
+      ru: "Сайт не использует cookie для отслеживания и аналитики. Выбор темы и языка сохраняется в локальном хранилище вашего браузера и никуда не отправляется. Мы не ведём рекламу, фингерпринтинг и поведенческую аналитику.",
+      en: "The website uses no tracking or analytics cookies. Your theme and language choices are stored in the browser's local storage and never sent anywhere. We run no advertising, fingerprinting, or behavioural analytics."
+    },
+    "priv.s6.h": { ru: "Будущие сервисы с регистрацией (NokCam Cloud)", en: "Future account services (NokCam Cloud)" },
+    "priv.s6.p": {
+      ru: "Если мы запустим сервисы с регистрацией (например, синхронизацию аккаунтов между объектами, семейные и бизнес-профили или пробные подписки), у них будут собственные условия, показанные до регистрации. Кратко, без ограничения того, что будет раскрыто при запуске:",
+      en: "If we launch services that require registration (for example multi-site account sync, family and business profiles, or trial subscriptions), they will carry their own terms shown before sign-up. In short, and without limiting what is disclosed at launch:"
+    },
+    "priv.s6.list": {
+      ru: "<li>регистрационные данные будут ограничены необходимым минимумом (например, email и хеш пароля);</li><li>платежи будут обрабатывать платёжные провайдеры — <strong>мы не увидим и не храним полные номера карт</strong>;</li><li>вы сможете выгрузить свои данные и удалить аккаунт, а удаление сотрёт серверные данные в обозначенный срок;</li><li>медиапотоки по-прежнему будут идти напрямую между вашими устройствами или через ваш сервер, а не через нашу инфраструктуру.</li>",
+      en: "<li>registration data will be limited to the minimum needed (for example, email and a password hash);</li><li>payments will be handled by payment providers — <strong>we will never see or store full card numbers</strong>;</li><li>you will be able to export your data and delete your account, and deletion will remove server-side data within a stated period;</li><li>media streams will keep flowing directly between your devices or through your own server, not our infrastructure.</li>"
+    },
+    "priv.s7.h": { ru: "Ваш контроль", en: "Your control" },
+    "priv.s7.p": {
+      ru: "Вы можете в любой момент остановить службу охраны, отозвать любое разрешение, удалить все записи или удалить приложение. Удаление приложения стирает его локальное хранилище. Исходный код открыт — любой может проверить эти утверждения: github.com/nokcam/nokcam.",
+      en: "You can stop the guard service, revoke any permission, delete all recordings, or uninstall the app at any time. Uninstalling deletes the app's local storage. The source code is open — anyone can verify these claims: github.com/nokcam/nokcam."
+    },
+    "priv.s8.h": { ru: "Контакты", en: "Contact" },
+    "priv.s8.p": {
+      ru: "Вопросы о конфиденциальности и сообщения об уязвимостях: откройте issue на github.com/nokcam/nokcam/issues (пожалуйста, без неотредактированных видео и токенов) или напишите на nokcam.project@gmail.com.",
+      en: "Privacy questions and vulnerability reports: open an issue at github.com/nokcam/nokcam/issues (please, no unredacted videos or tokens) or write to nokcam.project@gmail.com."
+    },
+
+    "terms.meta.title": { ru: "nokcam — Условия использования", en: "nokcam — Terms of Use" },
+    "terms.meta.desc": {
+      ru: "Условия использования nokcam: открытое ПО без гарантий защиты, ответственность за оборудование и законное использование, бесплатные функции и возможные платные сервисы.",
+      en: "nokcam Terms of Use: open software with no protection guarantees, your hardware and lawful use, free core features and possible paid services."
+    },
+    "terms.h1": { ru: "Условия использования", en: "Terms of Use" },
+    "terms.updated": {
+      ru: "Обновлено: 22 декабря 2026 г. Применяется к приложению nokcam для Android, программе-хабу для ПК/сервера, сайту nokcam.com и сервисам nokcam, ссылающимся на эти условия.",
+      en: "Updated: December 22, 2026. Applies to the nokcam Android app, the desktop/server hub, the nokcam.com website, and any nokcam services referencing these terms."
+    },
+    "terms.s1.h": { ru: "1. Что такое nokcam", en: "1. What nokcam is" },
+    "terms.s1.p": {
+      ru: "nokcam — открытое программное обеспечение, которое превращает ваши собственные Android-устройства в систему домашнего видеонаблюдения. Исходный код опубликован под лицензией <strong>GNU Affero General Public License v3.0</strong>. Вы можете свободно использовать, изучать, изменять и распространять программу на условиях этой лицензии. Имя «nokcam» и логотип — идентификаторы проекта (товарные знаки): лицензия распространяется на код, а не на бренд, и модифицированную сборку нельзя выдавать за официальный продукт nokcam.",
+      en: "nokcam is open-source software that turns your own Android devices into a home security camera system. The source code is published under the <strong>GNU Affero General Public License v3.0</strong>. You may freely use, study, modify, and distribute the software under that license. The “nokcam” name and logo are project identifiers (trademarks): the license covers the code, not the brand, and a modified build must not be presented as an official nokcam product."
+    },
+    "terms.s2.h": { ru: "2. Приложение — инструмент, а не гарантия защиты", en: "2. A tool, not a protection guarantee" },
+    "terms.s2.p": {
+      ru: "nokcam создан, чтобы <strong>снижать риски и давать спокойствие</strong>: он замечает движение, записывает события, поднимает сирену и уведомляет вас, пока ещё есть время среагировать. Это <strong>не</strong>: гарантия предотвращения или записи проникновения, кражи, пожара или иного происшествия; страхование жизни, здоровья или имущества; служба экстренного реагирования. Такое не может обещать ни одно ПО и ни одна потребительская камера. Физическую безопасность дома и реакцию на тревоги обеспечиваете вы сами.",
+      en: "nokcam is built to <strong>reduce risks and give peace of mind</strong>: it notices motion, records events, raises the siren, and notifies you while there is still time to react. It is <strong>not</strong>: a guarantee that a break-in, theft, fire, or other incident will be prevented or recorded; insurance for life, health, or property; an emergency response service. No software or consumer camera can promise that. You remain responsible for the physical security of your home and for reacting to alerts."
+    },
+    "terms.s3.h": { ru: "3. Ваше оборудование — ваша ответственность", en: "3. Your hardware, your responsibility" },
+    "terms.s3.p": {
+      ru: "Круглосуточная работа телефона или планшета на зарядке месяцами — режим, под который большинство бытовых устройств не проектировалось. Постоянная нагрузка камеры, кодировщика и сети, повышенная температура и непрерывная зарядка ускоряют износ батареи и в редких случаях могут способствовать выходу оборудования из строя. <strong>Вы используете свои устройства на свой риск:</strong> следуйте рекомендациям производителя и здравому смыслу (качественный зарядный блок, проветриваемое место, исправный аккумулятор). В nokcam есть троттлинг при нагреве и защита батареи, но мы не отвечаем за износ, повреждение или поломку вашего оборудования.",
+      en: "Running a phone or tablet 24/7 on a charger for months is a mode most consumer devices were never designed for. Continuous camera, encoder, and network load, elevated temperature, and permanent charge accelerate battery wear and can, in rare cases, contribute to hardware failure. <strong>You use your own devices at your own risk:</strong> follow the manufacturer's guidance and common sense (a quality charger, a ventilated spot, a healthy battery). nokcam includes thermal throttling and battery safeguards, but we are not liable for wear, damage, or failure of your equipment."
+    },
+    "terms.s4.h": { ru: "4. Только законное использование", en: "4. Lawful use only" },
+    "terms.s4.p": {
+      ru: "Вы можете использовать nokcam только для наблюдения за помещениями, которыми владеете или на которое у вас есть явное разрешение. Направление камер в места, где люди вправе рассчитывать на уединение — окна соседей, общие зоны домов без согласия жильцов, рабочие места, чужую собственность, — может нарушать местное законодательство и права других людей. Ответственность за это несёте вы.",
+      en: "You may use nokcam only to monitor spaces you own or are explicitly authorized to monitor. Pointing cameras at places where people have a reasonable expectation of privacy — neighbours' windows, shared areas without residents' consent, workplaces, other people's property — may violate local law and the rights of others. That responsibility is yours."
+    },
+    "terms.s5.h": { ru: "5. Бесплатные функции и платные сервисы", en: "5. Free features and paid services" },
+    "terms.s5.p": {
+      ru: "Приложение nokcam и его основные функции (локальная запись, детектор движения, сирена, P2P между вашими устройствами, уведомления через вашего бота, установка собственного сервера) <strong>бесплатны: без ограничения числа устройств и без обязательной подписки</strong>. Проект может предлагать <strong>дополнительные платные сервисы</strong> — например, размещённую координацию аккаунтов (синхронизация объектов, семейные и бизнес-профили), управляемую инфраструктуру или поддержку для бизнеса. Платные сервисы регулируются собственными условиями и ценами, раскрываемыми до покупки. Для базовой локальной работы платить не потребуется никогда.",
+      en: "The nokcam app and its core features (local recording, motion detection, siren, P2P between your devices, notifications through your own bot, self-hosted server setup) are <strong>free: no device limit and no mandatory subscription</strong>. The project may offer <strong>additional paid services</strong> — for example hosted account coordination (multi-site sync, family and business profiles), managed infrastructure, or business support. Paid services are governed by their own terms and pricing disclosed before purchase. Basic local operation will never require payment."
+    },
+    "terms.s6.h": { ru: "6. Без гарантий", en: "6. No warranty" },
+    "terms.s6.p": {
+      ru: "Программа предоставляется <strong>«как есть»</strong>, без каких-либо гарантий, явных или подразумеваемых, включая товарную пригодность, пригодность для конкретной цели и ненарушение прав третьих лиц. Мы не гарантируем бесперебойную работу, отсутствие ошибок и регистрацию каждого события: пропущенные тревоги возможны всегда (разрядившаяся батарея, обновление системы, обрыв сети, закрытый объектив).",
+      en: "The software is provided <strong>“as is”</strong>, without warranty of any kind, express or implied, including merchantability, fitness for a particular purpose, and non-infringement. We do not warrant uninterrupted operation, error-free behaviour, or that every event will be recorded: missed alerts are always possible (a dead battery, a system update, a network outage, a covered lens)."
+    },
+    "terms.s7.h": { ru: "7. Ограничение ответственности", en: "7. Limitation of liability" },
+    "terms.s7.p": {
+      ru: "В максимальной степени, разрешённой законом, проект nokcam и его участники <strong>не несут ответственности</strong> за любой косвенный, случайный, специальный или последующий ущерб — включая упущенную выгоду, утрату данных, утрату имущества, кражу или иной ущерб любого рода — возникший из использования или невозможности использования программы, даже если о такой возможности было сообщено. Весь риск использования остаётся на вас.",
+      en: "To the maximum extent permitted by law, the nokcam project and its contributors are <strong>not liable</strong> for any indirect, incidental, special, or consequential damages — including lost profits, lost data, property loss, theft, or any other damage — arising from the use or inability to use the software, even if advised of the possibility. The entire risk of use remains with you."
+    },
+    "terms.s8.h": { ru: "8. Ваши данные и сторонние сервисы", en: "8. Your data and third-party services" },
+    "terms.s8.p": {
+      ru: "nokcam работает локально в первую очередь. Что остаётся на устройствах, что может их покидать и при каких условиях — описано в <a href=\"privacy.html\">Политике конфиденциальности</a>. Когда вы направляете уведомления через Telegram, свой SMTP, своё облачное хранилище или сторонние туннели, ваши отношения с этими сервисами регулируются их собственными условиями.",
+      en: "nokcam is local-first. What stays on your devices, what can leave them, and under which conditions is described in the <a href=\"privacy.html\">Privacy Policy</a>. When you route alerts through Telegram, your own SMTP, your own cloud storage, or third-party tunnels, your relationship with those providers is governed by their own terms."
+    },
+    "terms.s9.h": { ru: "9. Изменение условий", en: "9. Changes to these terms" },
+    "terms.s9.p": {
+      ru: "Мы можем обновлять эти условия по мере развития проекта (например, при запуске платных сервисов). Дата сверху — последняя редакция. Продолжая использовать программу после изменений, вы принимаете новую редакцию. Существенные изменения будут отмечены в репозитории и на сайте.",
+      en: "We may update these terms as the project evolves (for example, when paid services launch). The date above is the latest revision. Continuing to use the software after changes means you accept the updated terms. Material changes will be noted in the repository and on the website."
+    },
+    "terms.s10.h": { ru: "10. Контакты", en: "10. Contact" },
+    "terms.s10.p": {
+      ru: "Вопросы об условиях: откройте issue на github.com/nokcam/nokcam/issues или напишите на nokcam.project@gmail.com.",
+      en: "Questions about these terms: open an issue at github.com/nokcam/nokcam/issues or write to nokcam.project@gmail.com."
+    }
   };
 
   function store(key, value) {
@@ -217,12 +344,15 @@
         altNodes[a].setAttribute("alt", T[altKey][lang]);
       }
     }
-    if (T["meta.title"] && T["meta.title"][lang]) {
-      document.title = T["meta.title"][lang];
+    var metaKey = document.body ? document.body.getAttribute("data-meta-key") : null;
+    var titleKey = metaKey ? metaKey + ".title" : "meta.title";
+    var descKey = metaKey ? metaKey + ".desc" : "meta.desc";
+    if (T[titleKey] && T[titleKey][lang]) {
+      document.title = T[titleKey][lang];
     }
     var descNode = document.querySelector("meta[name='description']");
-    if (descNode && T["meta.desc"] && T["meta.desc"][lang]) {
-      descNode.setAttribute("content", T["meta.desc"][lang]);
+    if (descNode && T[descKey] && T[descKey][lang]) {
+      descNode.setAttribute("content", T[descKey][lang]);
     }
     var imgNodes = document.querySelectorAll("[data-img-ru]");
     for (var m = 0; m < imgNodes.length; m++) {

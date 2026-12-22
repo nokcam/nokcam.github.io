@@ -4,4 +4,12 @@
     <loc>https://nokcam.com/</loc>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://nokcam.com/privacy.html</loc>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://nokcam.com/terms.html</loc>
+    <changefreq>yearly</changefreq>
+  </url>
 </urlset>
