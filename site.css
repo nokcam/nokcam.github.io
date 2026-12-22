@@ -142,6 +142,9 @@ a { color: inherit; }
 .site-icobtn:hover { color: var(--nk-text); border-color: var(--nk-border-strong); }
 .site-icobtn:active { transform: scale(0.94); }
 .site-icobtn svg { width: 20px; height: 20px; }
+/* Theme toggle shows the current state at a glance: moon while dark, sun while light. */
+:root[data-theme="dark"] .site-icobtn .icon-sun { display: none; }
+:root[data-theme="light"] .site-icobtn .icon-moon { display: none; }
 
 .site-lang {
   font-family: var(--nk-font);

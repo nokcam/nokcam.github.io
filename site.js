@@ -236,6 +236,10 @@
     document.documentElement.setAttribute("data-theme", theme);
     var meta = document.querySelector("meta[name='theme-color']");
     if (meta) { meta.setAttribute("content", theme === "light" ? "#FAFAF9" : "#050506"); }
+    var themeBtn = document.getElementById("themeToggle");
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    }
   }
 
   function initReveal() {
