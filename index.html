@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nokcam: старый телефон становится охранной камерой</title>
+<meta name="description" content="Открытое приложение, которое превращает лишний Android в охранную камеру с детектором движения, сиреной и уведомлениями. Без подписки и облака.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nokcam.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nokcam">
+<meta property="og:title" content="nokcam: старый телефон становится охранной камерой">
+<meta property="og:description" content="Открытая охранная камера из старого Android. Без подписки и облака: данные остаются у вас.">
+<meta property="og:url" content="https://nokcam.github.io/">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "nokcam",
+      "url": "https://nokcam.github.io/",
+      "email": "nokcam.project@gmail.com",
+      "description": "Открытый проект домашней безопасности: старый Android становится охранной камерой."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "nokcam",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Android 7.0+",
+      "description": "Превращает лишний Android в охранную камеру с детектором движения, сиреной, мегафоном и уведомлениями в Telegram. Без подписки и облака, с открытым кодом.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
+      "downloadUrl": "https://github.com/nokcam/nokcam/releases",
+      "url": "https://nokcam.github.io/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Сколько это стоит?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Приложение бесплатно и с открытым кодом, платить за него не нужно. Планируются платные серверные решения для тех, кто хочет доступ издалека без возни с собственным сервером, и отдельные предложения для бизнеса. Для работы дома они не нужны." }
+        },
+        {
+          "@type": "Question",
+          "name": "Какой телефон подойдёт?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Android 7.0 и новее. Лучше всего: постоянно включённый телефон с исправной камерой, на зарядке, в зоне Wi-Fi." }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужен ли интернет?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Для работы дома нет: устройства общаются по локальной сети напрямую. Интернет нужен для уведомлений и просмотра издалека." }
+        },
+        {
+          "@type": "Question",
+          "name": "Насколько это безопасно?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Код открыт и может быть проверен кем угодно. Ключи хранятся в защищённом хранилище телефона, данные не проходят через чужие серверы. Канал между устройствами зашифрован." }
+        },
+        {
+          "@type": "Question",
+          "name": "Что если злоумышленник выключит или заберёт телефон?",
+          "acceptedAnswer": { "@type": "Answer", "text": "nokcam фиксирует вскрытие и записывает доказательства. Если у устройства есть выход в сеть, или рядом есть устройство с выходом в сеть, оно заранее отправит вам уведомления и снимки. Физически удержать телефон не может, как и любая камера наблюдения." }
+        },
+        {
+          "@type": "Question",
+          "name": "Где скачать?",
+          "acceptedAnswer": { "@type": "Answer", "text": "В разделе релизов на GitHub. Появление в магазинах приложений анонсируем там же." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="#top" aria-label="nokcam">
+      <svg viewBox="3 2.145 42 42" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><g transform="translate(10.2 19.2) rotate(-22)"><path d="M-1.85-5.6H1.85A1.85 1.85 0 0 1 3.7-3.75V3.75A1.85 1.85 0 0 1 1.85 5.6H-1.85A1.85 1.85 0 0 1-3.7 3.75V-3.75A1.85 1.85 0 0 1-1.85-5.6ZM-2.6-4.5H0.3V-1.6H-2.6Z"/></g><g transform="translate(18.6 13.4) rotate(-7)"><path d="M-1.85-5.6H1.85A1.85 1.85 0 0 1 3.7-3.75V3.75A1.85 1.85 0 0 1 1.85 5.6H-1.85A1.85 1.85 0 0 1-3.7 3.75V-3.75A1.85 1.85 0 0 1-1.85-5.6ZM-2.6-4.5H0.3V-1.6H-2.6Z"/></g><g transform="translate(29.4 13.4) rotate(7)"><path d="M-1.85-5.6H1.85A1.85 1.85 0 0 1 3.7-3.75V3.75A1.85 1.85 0 0 1 1.85 5.6H-1.85A1.85 1.85 0 0 1-3.7 3.75V-3.75A1.85 1.85 0 0 1-1.85-5.6ZM-2.6-4.5H0.3V-1.6H-2.6Z"/></g><g transform="translate(37.8 19.2) rotate(22)"><path d="M-1.85-5.6H1.85A1.85 1.85 0 0 1 3.7-3.75V3.75A1.85 1.85 0 0 1 1.85 5.6H-1.85A1.85 1.85 0 0 1-3.7 3.75V-3.75A1.85 1.85 0 0 1-1.85-5.6ZM-2.6-4.5H0.3V-1.6H-2.6Z"/></g><path d="M19.6 24.7H28.4A4.2 4.2 0 0 1 32.6 28.9V34.7A4.2 4.2 0 0 1 28.4 38.9H19.6A4.2 4.2 0 0 1 15.4 34.7V28.9A4.2 4.2 0 0 1 19.6 24.7ZM24 28.3A3.5 3.5 0 1 0 24 35.3A3.5 3.5 0 1 0 24 28.3Z"/></g></svg>
+      <span>nokcam</span>
+    </a>
+    <nav class="site-nav" aria-label="main">
+      <a href="#features" data-i18n="nav.features">Возможности</a>
+      <a href="#how" data-i18n="nav.how">Как это работает</a>
+      <a href="#faq" data-i18n="nav.faq">Вопросы</a>
+    </nav>
+    <div class="site-header-tools">
+      <button class="site-icobtn" id="themeToggle" type="button" aria-label="theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.25"/><path d="M12 3.75v1.5M12 18.75v1.5M3.75 12h1.5M18.75 12h1.5M5.8 5.8l1 1M17.2 17.2l1 1M5.8 18.2l1-1M17.2 6.8l1-1"/></svg>
+      </button>
+      <button class="site-icobtn site-lang" id="langToggle" type="button">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- hero -->
+  <section class="site-hero">
+    <div class="site-hero-copy nk-reveal">
+      <h1 class="site-h1" data-i18n="hero.title">Старый телефон становится охранной камерой</h1>
+      <p class="site-hero-sub" data-i18n="hero.sub">nokcam превращает лишний Android в камеру наблюдения с детектором движения, сиреной и уведомлениями. Приложение бесплатно: данные остаются у вас.</p>
+      <div class="site-hero-cta">
+        <a class="site-btn site-btn-primary" href="https://github.com/nokcam/nokcam/releases">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10.5m0 0 4-4m-4 4-4-4"/><path d="M5 19.5h14"/></svg>
+          <span data-i18n="hero.cta.primary">Скачать APK</span>
+        </a>
+        <a class="site-btn site-btn-ghost" href="https://github.com/nokcam/nokcam">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.5.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5Z"/></svg>
+          <span data-i18n="hero.cta.secondary">Исходный код</span>
+        </a>
+      </div>
+      <p class="site-hero-note" data-i18n="hero.note">Приложение бесплатно и с открытым кодом. Сервер не обязателен.</p>
+    </div>
+    <div class="site-hero-visual nk-reveal">
+      <div class="site-phone">
+        <img src="img/screen-guard.png" data-img-ru="img/screen-guard.png" data-img-en="img/screen-guard-en.png" alt="Экран приложения nokcam: охрана, плитки камер" width="390" height="800">
+      </div>
+      <p class="site-phone-cap" data-i18n="hero.cap">Интерфейс приложения</p>
+    </div>
+  </section>
+
+  <!-- principles strip -->
+  <div class="site-strip">
+    <div class="site-strip-inner nk-reveal">
+      <span class="site-strip-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        <span data-i18n="strip.opensource">Открытый код</span>
+      </span>
+      <span class="site-strip-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        <span data-i18n="strip.nosub">Бесплатно, без обязательной подписки</span>
+      </span>
+      <span class="site-strip-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        <span data-i18n="strip.local">Данные хранятся у вас дома</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- features -->
+  <section class="site-section" id="features">
+    <h2 class="site-h2 nk-reveal" data-i18n="features.h2">Что умеет</h2>
+    <p class="site-lead nk-reveal" data-i18n="features.lead">Всё необходимое для домашнего наблюдения, без лишнего.</p>
+    <div class="site-feats">
+      <div class="site-feat site-feat-wide nk-reveal">
+        <div class="site-tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9h17M9 4.5V9"/></svg>
+        </div>
+        <div>
+          <h3 data-i18n="features.zones.t">Зоны «не следить»</h3>
+          <p data-i18n="features.zones.p">Закрасьте окно с деревом, аквариум или дорогу: движение там не будет вызывать тревогу.</p>
+          <div class="site-chips">
+            <span data-i18n="features.zones.c1">Окно с деревом</span>
+            <span data-i18n="features.zones.c2">Аквариум</span>
+            <span data-i18n="features.zones.c3">Дорога за окном</span>
+          </div>
+        </div>
+      </div>
+      <div class="site-feat nk-reveal">
+        <div class="site-tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        </div>
+        <div>
+          <h3 data-i18n="features.night.t">Ночной режим</h3>
+          <p data-i18n="features.night.p">Следит в темноте, подсвечивает сцену вспышкой при событии, бережно к батарее.</p>
+        </div>
+      </div>
+      <div class="site-feat nk-reveal">
+        <div class="site-tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15 9.5a4 4 0 0 1 0 5M17.5 7a8 8 0 0 1 0 10"/></svg>
+        </div>
+        <div>
+          <h3 data-i18n="features.siren.t">Сирена, мегафон, голосовые</h3>
+          <p data-i18n="features.siren.p">Отпугните незваного гостя звуком, скажите голосом через камеру или оставьте голосовое.</p>
+        </div>
+      </div>
+      <div class="site-feat nk-reveal">
+        <div class="site-tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 11.5 8-7 8 7"/><path d="M5.5 9.8V20h13V9.8"/></svg>
+        </div>
+        <div>
+          <h3 data-i18n="features.telegram.t">Уведомления в Telegram</h3>
+          <p data-i18n="features.telegram.p">Тревога приходит вам и близким с кадром. Доступ без установки приложения.</p>
+        </div>
+      </div>
+      <div class="site-feat nk-reveal">
+        <div class="site-tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3.5" width="10" height="17" rx="2.5"/><path d="M10.5 17.5h3"/><rect x="14.5" y="8" width="6" height="10.5" rx="1.8"/></svg>
+        </div>
+        <div>
+          <h3 data-i18n="features.multi.t">Несколько устройств и зон</h3>
+          <p data-i18n="features.multi.p">Квартира, дача, гараж: объединяйте камеры в зоны и управляйте всем с одного экрана.</p>
+        </div>
+      </div>
+      <div class="site-feat nk-reveal">
+        <div class="site-tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 15.5a5.5 5.5 0 0 1 7 0"/><path d="M5 11.8a10 10 0 0 1 14 0"/><path d="M18.5 5.6a15 15 0 0 0-13 0"/></svg>
+        </div>
+        <div>
+          <h3 data-i18n="features.local.t">Работает без интернета</h3>
+          <p data-i18n="features.local.p">Дома устройства общаются по локальной сети напрямую. Сирена, записи и журнал работают без интернета. Для уведомлений и просмотра издалека интернет нужен: есть куда отправлять.</p>
+        </div>
+      </div>
+      <div class="site-feat nk-reveal">
+        <div class="site-tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h9.5M17.5 7.5H20M4 16.5h3M11.5 16.5H20"/><circle cx="15.5" cy="7.5" r="2"/><circle cx="8.5" cy="16.5" r="2"/></svg>
+        </div>
+        <div>
+          <h3 data-i18n="features.events.t">Снимки и записи по событиям</h3>
+          <p data-i18n="features.events.p">Каждое событие: кадр, короткая запись, журнал. Понятно, что случилось и где.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- how it works -->
+  <section class="site-section" id="how">
+    <h2 class="site-h2 nk-reveal" data-i18n="how.h2">Как это работает</h2>
+    <p class="site-lead nk-reveal" data-i18n="how.lead">Три шага, и лежавший в ящике телефон снова на службе.</p>
+    <div class="site-steps">
+      <div class="site-step nk-reveal">
+        <span class="site-step-num">1</span>
+        <h3 data-i18n="how.s1.t">Установите на старый телефон</h3>
+        <p data-i18n="how.s1.p">Android 7.0 или новее. Мастер первого запуска проведёт за пару минут.</p>
+      </div>
+      <div class="site-step nk-reveal">
+        <span class="site-step-num">2</span>
+        <h3 data-i18n="how.s2.t">Поставьте на место</h3>
+        <p data-i18n="how.s2.p">Выберите ракурс, зону обзора и зоны «не следить». Подключите зарядку.</p>
+      </div>
+      <div class="site-step nk-reveal">
+        <span class="site-step-num">3</span>
+        <h3 data-i18n="how.s3.t">Включите охрану</h3>
+        <p data-i18n="how.s3.p">Одна кнопка на вашем телефоне. Уведомления придут, когда что-то случится.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- honest limitations -->
+  <section class="site-section">
+    <h2 class="site-h2 nk-reveal" data-i18n="honest.h2">Честно о возможностях</h2>
+    <p class="site-lead nk-reveal" data-i18n="honest.lead">Мы не обещаем чудес. Вот чего nokcam пока не умеет.</p>
+    <ul class="site-honest nk-reveal">
+      <li data-i18n="honest.1"><strong>Не защищает от кражи самого телефона.</strong> Система фиксирует проникновение и заранее отправляет уведомления со снимками, но физически удержать устройство не может.</li>
+      <li data-i18n="honest.2"><strong>Качество картинки зависит от камеры старого телефона.</strong> Это не профессиональная IP-камера: в темноте и на дальних дистанциях видно хуже.</li>
+      <li data-i18n="honest.3"><strong>Локальный ИИ-фильтр «человек или питомец» экспериментальный</strong> и по умолчанию выключен. Точность на живых питомцах не проверена.</li>
+      <li data-i18n="honest.4"><strong>Для просмотра издалека удобнее всего свой сервер (VPS).</strong> Для работы дома он не нужен совсем.</li>
+    </ul>
+  </section>
+
+  <!-- interface filmstrip -->
+  <section class="site-section">
+    <h2 class="site-h2 nk-reveal" data-i18n="shots.h2">Интерфейс</h2>
+    <p class="site-lead nk-reveal" data-i18n="shots.lead">Тёмная и светлая темы. Начинаем с русского и английского, список языков будет расти.</p>
+    <div class="site-film-wrap nk-reveal">
+      <div class="site-film">
+        <figure>
+          <img src="img/screen-guard.png" data-img-ru="img/screen-guard.png" data-img-en="img/screen-guard-en.png" alt="Экран охраны nokcam, тёмная тема" width="390" height="800">
+          <figcaption data-i18n="shots.1.cap">Охрана: все камеры</figcaption>
+        </figure>
+        <figure>
+          <img src="img/screen-camera.png" data-img-ru="img/screen-camera.png" data-img-en="img/screen-camera-en.png" alt="Карточка камеры nokcam" width="390" height="800">
+          <figcaption data-i18n="shots.2.cap">Карточка камеры</figcaption>
+        </figure>
+        <figure>
+          <img src="img/screen-events.png" data-img-ru="img/screen-events.png" data-img-en="img/screen-events-en.png" alt="События nokcam" width="390" height="800">
+          <figcaption data-i18n="shots.3.cap">События и реакция</figcaption>
+        </figure>
+        <figure>
+          <img src="img/screen-settings.png" data-img-ru="img/screen-settings.png" data-img-en="img/screen-settings-en.png" alt="Настройки nokcam" width="390" height="800">
+          <figcaption data-i18n="shots.4.cap">Настройки</figcaption>
+        </figure>
+        <figure>
+          <img src="img/screen-lock.png" data-img-ru="img/screen-lock.png" data-img-en="img/screen-lock-en.png" alt="Экран блокировки устройства nokcam" width="390" height="800">
+          <figcaption data-i18n="shots.5.cap">Экран блокировки устройства</figcaption>
+        </figure>
+        <figure>
+          <img src="img/screen-guard-light.png" data-img-ru="img/screen-guard-light.png" data-img-en="img/screen-guard-light-en.png" alt="Экран охраны nokcam, светлая тема" width="390" height="800">
+          <figcaption data-i18n="shots.6.cap">Светлая тема</figcaption>
+        </figure>
+      </div>
+      <button class="site-film-btn site-film-prev" type="button" aria-label="Назад">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+      </button>
+      <button class="site-film-btn site-film-next" type="button" aria-label="Вперёд">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section class="site-section" id="faq">
+    <h2 class="site-h2 nk-reveal" data-i18n="faq.h2">Вопросы</h2>
+    <p class="site-lead nk-reveal" data-i18n="faq.lead">Коротко о главном. Подробности: в репозитории.</p>
+    <div class="site-faq nk-reveal">
+      <details open>
+        <summary data-i18n="faq.q1">Сколько это стоит?</summary>
+        <div class="site-faq-a" data-i18n="faq.a1">Приложение бесплатно и с открытым кодом, платить за него не нужно. Планируются платные серверные решения для тех, кто хочет доступ издалека без возни с собственным сервером, и отдельные предложения для бизнеса. Для работы дома они не нужны.</div>
+      </details>
+      <details>
+        <summary data-i18n="faq.q2">Какой телефон подойдёт?</summary>
+        <div class="site-faq-a" data-i18n="faq.a2">Android 7.0 и новее. Лучше всего: постоянно включённый телефон с исправной камерой, на зарядке, в зоне Wi-Fi.</div>
+      </details>
+      <details>
+        <summary data-i18n="faq.q3">Нужен ли интернет?</summary>
+        <div class="site-faq-a" data-i18n="faq.a3">Для работы дома нет: устройства общаются по локальной сети напрямую. Интернет нужен для уведомлений и просмотра издалека.</div>
+      </details>
+      <details>
+        <summary data-i18n="faq.q4">Насколько это безопасно?</summary>
+        <div class="site-faq-a" data-i18n="faq.a4">Код открыт и может быть проверен кем угодно. Ключи хранятся в защищённом хранилище телефона, данные не проходят через чужие серверы. Канал между устройствами зашифрован.</div>
+      </details>
+      <details>
+        <summary data-i18n="faq.q5">Что если злоумышленник выключит или заберёт телефон?</summary>
+        <div class="site-faq-a" data-i18n="faq.a5">nokcam фиксирует вскрытие и записывает доказательства. Если у устройства есть выход в сеть, или рядом есть устройство с выходом в сеть, оно заранее отправит вам уведомления и снимки. Физически удержать телефон не может, как и любая камера наблюдения.</div>
+      </details>
+      <details>
+        <summary data-i18n="faq.q6">Где скачать?</summary>
+        <div class="site-faq-a" data-i18n="faq.a6">В разделе релизов на GitHub. Появление в магазинах приложений анонсируем там же.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- download -->
+  <section class="site-section">
+    <div class="site-download nk-reveal">
+      <div>
+        <h2 class="site-h2" data-i18n="dl.h2">Попробуйте сегодня</h2>
+        <p data-i18n="dl.p">Найдите старый телефон, установите nokcam, поставьте на охрану. Вечером уже смотрите, что происходит дома.</p>
+        <div class="site-store-row">
+          <a class="site-btn site-btn-primary" href="https://github.com/nokcam/nokcam/releases">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10.5m0 0 4-4m-4 4-4-4"/><path d="M5 19.5h14"/></svg>
+            <span data-i18n="dl.cta">Скачать APK с GitHub</span>
+          </a>
+        </div>
+      </div>
+      <div class="site-download-side" data-i18n="dl.side">Открытый код: вы можете проверить, что внутри, и собрать приложение самостоятельно. Появление в магазинах приложений объявим позже.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-top">
+      <div class="site-footer-brandblock">
+        <div class="site-footer-mark">
+          <svg viewBox="3 2.145 42 42" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><g transform="translate(10.2 19.2) rotate(-22)"><path d="M-1.85-5.6H1.85A1.85 1.85 0 0 1 3.7-3.75V3.75A1.85 1.85 0 0 1 1.85 5.6H-1.85A1.85 1.85 0 0 1-3.7 3.75V-3.75A1.85 1.85 0 0 1-1.85-5.6ZM-2.6-4.5H0.3V-1.6H-2.6Z"/></g><g transform="translate(18.6 13.4) rotate(-7)"><path d="M-1.85-5.6H1.85A1.85 1.85 0 0 1 3.7-3.75V3.75A1.85 1.85 0 0 1 1.85 5.6H-1.85A1.85 1.85 0 0 1-3.7 3.75V-3.75A1.85 1.85 0 0 1-1.85-5.6ZM-2.6-4.5H0.3V-1.6H-2.6Z"/></g><g transform="translate(29.4 13.4) rotate(7)"><path d="M-1.85-5.6H1.85A1.85 1.85 0 0 1 3.7-3.75V3.75A1.85 1.85 0 0 1 1.85 5.6H-1.85A1.85 1.85 0 0 1-3.7 3.75V-3.75A1.85 1.85 0 0 1-1.85-5.6ZM-2.6-4.5H0.3V-1.6H-2.6Z"/></g><g transform="translate(37.8 19.2) rotate(22)"><path d="M-1.85-5.6H1.85A1.85 1.85 0 0 1 3.7-3.75V3.75A1.85 1.85 0 0 1 1.85 5.6H-1.85A1.85 1.85 0 0 1-3.7 3.75V-3.75A1.85 1.85 0 0 1-1.85-5.6ZM-2.6-4.5H0.3V-1.6H-2.6Z"/></g><path d="M19.6 24.7H28.4A4.2 4.2 0 0 1 32.6 28.9V34.7A4.2 4.2 0 0 1 28.4 38.9H19.6A4.2 4.2 0 0 1 15.4 34.7V28.9A4.2 4.2 0 0 1 19.6 24.7ZM24 28.3A3.5 3.5 0 1 0 24 35.3A3.5 3.5 0 1 0 24 28.3Z"/></g></svg>
+          <span class="site-footer-word">nokcam</span>
+        </div>
+        <p class="site-footer-concept" data-i18n="footer.slogan">Старый друг снова на посту.</p>
+      </div>
+      <nav class="site-footer-cols" aria-label="footer">
+        <div class="site-footer-col">
+          <h4 data-i18n="footer.col.product">Продукт</h4>
+          <a href="https://github.com/nokcam/nokcam/releases" data-i18n="hero.cta.primary">Скачать APK</a>
+          <a href="#features" data-i18n="nav.features">Возможности</a>
+          <a href="#how" data-i18n="nav.how">Как это работает</a>
+          <a href="#faq" data-i18n="nav.faq">Вопросы</a>
+        </div>
+        <div class="site-footer-col">
+          <h4 data-i18n="footer.col.project">Проект</h4>
+          <a href="https://github.com/nokcam/nokcam" data-i18n="nav.github">GitHub</a>
+          <a href="https://github.com/nokcam/nokcam/issues" data-i18n="footer.issues">Вопросы и поддержка</a>
+          <a href="mailto:nokcam.project@gmail.com" data-i18n="footer.contact">Написать нам</a>
+          <span class="site-footer-mail">nokcam.project@gmail.com</span>
+        </div>
+      </nav>
+    </div>
+    <div class="site-footer-bottom">
+      <span data-i18n="footer.rights">© nokcam. Открытый код.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

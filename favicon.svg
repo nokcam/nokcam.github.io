@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- nokcam favicon — dark graphite tile + full-bleed satin paw mark -->
+  <rect width="64" height="64" rx="14" fill="#101214"/>
+  <g transform="translate(-2.15 -1.14) scale(1.423)">
+    <g transform="translate(10.2 19.2) rotate(-22)">
+      <rect x="-3.7" y="-5.6" width="7.4" height="11.2" rx="1.85" fill="#F3F4F4"/>
+      <rect x="-2.6" y="-4.5" width="2.9" height="2.9" rx="0.75" fill="#101214"/>
+      <circle cx="-1.15" cy="-3.05" r="0.75" fill="#34D399"/>
+    </g>
+    <g transform="translate(18.6 13.4) rotate(-7)">
+      <rect x="-3.7" y="-5.6" width="7.4" height="11.2" rx="1.85" fill="#F3F4F4"/>
+      <rect x="-2.6" y="-4.5" width="2.9" height="2.9" rx="0.75" fill="#101214"/>
+      <circle cx="-1.15" cy="-3.05" r="0.75" fill="#34D399"/>
+    </g>
+    <g transform="translate(29.4 13.4) rotate(7)">
+      <rect x="-3.7" y="-5.6" width="7.4" height="11.2" rx="1.85" fill="#F3F4F4"/>
+      <rect x="-2.6" y="-4.5" width="2.9" height="2.9" rx="0.75" fill="#101214"/>
+      <circle cx="-1.15" cy="-3.05" r="0.75" fill="#34D399"/>
+    </g>
+    <g transform="translate(37.8 19.2) rotate(22)">
+      <rect x="-3.7" y="-5.6" width="7.4" height="11.2" rx="1.85" fill="#F3F4F4"/>
+      <rect x="-2.6" y="-4.5" width="2.9" height="2.9" rx="0.75" fill="#101214"/>
+      <circle cx="-1.15" cy="-3.05" r="0.75" fill="#34D399"/>
+    </g>
+    <rect x="15.4" y="24.7" width="17.2" height="14.2" rx="4.2" fill="#F3F4F4"/>
+    <circle cx="24" cy="31.8" r="3.5" fill="#101214"/>
+    <circle cx="24" cy="31.8" r="2.2" fill="#34D399"/>
+  </g>
+</svg>
