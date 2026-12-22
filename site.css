@@ -643,7 +643,6 @@ a { color: inherit; }
 }
 
 .site-footer-inner {
-  max-width: var(--site-max);
   margin: 0 auto;
   padding: clamp(36px, 5vw, 56px) var(--site-gutter) 32px;
 }
@@ -701,6 +700,7 @@ a { color: inherit; }
   color: var(--nk-text-secondary);
   text-decoration: none;
   font-size: 0.96875rem;
+  white-space: nowrap;
 }
 
 .site-footer-col a:hover { color: var(--nk-text); }
@@ -710,6 +710,7 @@ a { color: inherit; }
   font-size: 0.8125rem;
   user-select: text;
   -webkit-user-select: text;
+  white-space: nowrap;
 }
 
 .site-footer-bottom {
@@ -721,5 +722,5 @@ a { color: inherit; }
 
 @media (max-width: 760px) {
   .site-footer-top { grid-template-columns: 1fr; gap: 28px; }
-  .site-footer-cols { justify-content: flex-start; }
+  .site-footer-cols { justify-content: flex-start; flex-wrap: wrap; }
 }
